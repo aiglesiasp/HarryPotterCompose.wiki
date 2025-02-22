@@ -1,5 +1,3 @@
-## **Creación de un Proyecto desde Cero en Android Studio con Kotlin y Jetpack Compose**
-
 ## `Guía Completa de Desarrollo por Capas`
 
 Este documento explicará cómo crear un proyecto desde cero en Android Studio utilizando Kotlin y Jetpack Compose. Veremos cómo separar el proyecto por capas y qué librerías utilizar en cada uno de los pasos.
