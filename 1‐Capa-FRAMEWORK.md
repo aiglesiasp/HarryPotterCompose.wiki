@@ -1,4 +1,4 @@
-# **Creación de la API en la capa FRAMEWORK**
+## **Creación de la API en la capa FRAMEWORK**
 
 ### `1. Agregar las dependencias de Retrofit, OKHTTP y KotlinXSerialization`
 Para iniciar con la configuración de la API en nuestro proyecto, debemos agregar las dependencias de Retrofit, OKHTTP y KotlinXSerialization en el archivo `build.gradle`.
