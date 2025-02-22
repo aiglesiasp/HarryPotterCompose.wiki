@@ -1,12 +1,12 @@
-En esta capa tendremos todo la relacionado con las comunicaciones hacia la API, bases de datos, etc...
+### En esta capa tendremos todo la relacionado con las comunicaciones hacia la API, bases de datos, etc...
 Es la encargada de generar las clases necesarias para trabajar con librerías de terceros
 
-### `1. Dependencias`
+## `1. Dependencias`
 Para iniciar con la configuración de la API en nuestro proyecto, debemos agregar las dependencias de Retrofit, OKHTTP y KotlinXSerialization en el archivo `build.gradle`.
 
 *(VER APARTADO DEPENDENCIAS)*
 
-### `2. Modelo Datos Remoto`
+## `2. Modelo Datos Remoto`
 Creamos un modelo de datos remoto que será igual a la respuesta recibida por la API. Utilizamos las anotaciones de KotlinXSerialization para el mapeo de datos.
 ```kotlin
 @Serializable
@@ -41,7 +41,7 @@ data class Wand(
 )
 ```
 
-### `3. ApiService`
+## `3. ApiService`
 Creamos una interfaz `ApiService` que definirá los endpoints de la API. Aquí es donde especificamos los diferentes tipos de solicitudes HTTP y sus rutas.
 ```kotlin
 interface CharacterApiService {
@@ -50,7 +50,7 @@ interface CharacterApiService {
 }
 ```
 
-### `4. ApiClient`
+## `4. ApiClient`
 Finalmente el útlimo paso es crear una clase `ApiClient` que se encargará de configurar Retrofit. Esta clase incluirá la base URL y los convertidores necesarios.
 ```kotlin
 class ApiClient {
