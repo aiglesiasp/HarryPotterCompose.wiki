@@ -112,7 +112,7 @@ class DatabaseModule {
 }
 ```
 
-### `6. LOCALDATASOURCE`
+## `6. LOCALDATASOURCE`
 Ahora que ya tenemos la capa de **Framework** de Room creada, podemos seguir con el proceso de capas ya visto.  
 
 - Primero crearemos una **interface** de comunicación en la capa **DATA**.
@@ -144,7 +144,7 @@ class CharacterLocalDataSourceImpl @Inject constructor(
 }
 ```
 
-### `7. Modificar Repositorio`
+## `7. Modificar Repositorio`
 - Inyectamos el **LocalDataSource** y modificamos los métodos del **Repositorio** para que consulte primero localmente.
 - En caso de no tener datos en local, se realizará la consulta en **Remoto** y se guardará en **Local**.
 ```kotlin
@@ -166,7 +166,7 @@ class CharacterRepositoryImpl @Inject constructor(
 }
 ```
 
-### 8. Uso de `Mappers`
+## `8. Mappers`
 En esta parte necesitamos **Mappers** para poder hacer la transformación entre **Local** y **Remoto** hacia el modelo **Domain**.
 ```kotlin
 private fun CharacterRemote.toLocalModel(): CharacterLocal {
