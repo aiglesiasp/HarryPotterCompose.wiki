@@ -12,15 +12,13 @@ retrofit = "2.11.0"
 retrofit = { module = "com.squareup.retrofit2:retrofit", version.ref = "retrofit" }
 retrofit-converter-kotlinx-serialization = { group = "com.squareup.retrofit2", name = "converter-kotlinx-serialization", version.ref = "retrofit" }
 ```
-
-***
-
-
 #### BUILD GRADLE APP
 ```kotlin
 implementation(libs.retrofit)
 implementation(libs.retrofit.converter.kotlinx.serialization)
 ```
+
+***
 
 ## `2-KotlinXSerialization`
 #### LIBS VERSIONS
@@ -47,6 +45,8 @@ alias(libs.plugins.kotlinxSerialization)
 alias(libs.plugins.kotlinxSerialization) apply false
 ```
 
+***
+
 ## `3-OKHTTP`
 #### LIBS VERSIONS
 ```toml
@@ -61,6 +61,8 @@ okhttp = { module = "com.squareup.okhttp3:okhttp", version.ref = "okhttp" }
 ```kotlin
 implementation(libs.okhttp)
 ```
+
+***
 
 ## `4-COIL`
 #### LIBS VERSIONS
@@ -77,6 +79,8 @@ coil-compose = { module = "io.coil-kt:coil-compose", version.ref = "coilCompose"
 implementation(libs.coil.compose)
 ```
 
+***
+
 ## `5-NAVIGATION`
 #### LIBS VERSIONS
 ```toml
@@ -91,6 +95,8 @@ androidx-navigation-compose = { module = "androidx.navigation:navigation-compose
 ```kotlin
 implementation(libs.androidx.navigation.compose)
 ```
+
+***
 
 ## `6-ROOM`
 #### LIBS VERSIONS
@@ -119,6 +125,8 @@ alias(libs.plugins.ksp)
 ```kotlin
 alias(libs.plugins.ksp) apply false
 ```
+
+***
 
 ## `7-HILT`
 #### LIBS VERSIONS
