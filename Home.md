@@ -1,7 +1,7 @@
 # `INDICE`
 
-- 1. Capa FRAMEWORK
-- 2.-Capa DATA
+- 1 Capa FRAMEWORK
+- 2 Capa DATA
 - 3.-Capa DOMAIN
 - 4.-Capa USECASE
 - 5.-Capa UI
