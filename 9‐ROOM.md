@@ -64,7 +64,8 @@ class Converters {
 
 ## `3. DAO`
 Crearemos un **DAO** que se encargará de las consultas a la base de datos.
-```kotlin@Dao
+```kotlin
+@Dao
 interface CharacterDao {
 
     @Query("SELECT * FROM characters")
