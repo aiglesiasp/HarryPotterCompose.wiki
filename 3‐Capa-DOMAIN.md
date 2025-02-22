@@ -70,10 +70,10 @@ private fun CharacterRemote.toDomainModel(): Character {
         ancestry = "",
         eyeColour = eyeColour ?: "",
         hairColour = hairColour ?: "",
-        wand = WandLocal(
-            wood ="",
-            core = "",
-            length = 0.0
+        wand = Wand(
+            wood = wand?.wood ?: "",
+            core = wand?.core ?: "",
+            length = wand?.lenght ?: 0.0
         ),
         patronus = patronus ?: "",
         hogwartsStudent = hogwartsStudent ?: false,
