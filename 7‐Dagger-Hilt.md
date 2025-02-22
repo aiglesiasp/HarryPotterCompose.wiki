@@ -1,6 +1,6 @@
 ## Pasos a seguir para inyectar DaggerHilt
 
-### 1. CLASE `APP`
+### `1. CLASE `APP``
 Es la clase principal y se crea para dar un punto de entrada a Hilt.  
 Para ello, creamos una clase vacía llamada `App` con la anotación `@HiltAndroidApp`, de esta manera:
 ```kotlin
@@ -9,6 +9,10 @@ class App: Application()
 ```
 
 Y agregamos al **Manifest** el punto de entrada:
+```kotlin
+<application
+        android:name=".App"
+```
 
 ### 2. `MAIN ACTIVITY`
 Agregamos la anotación de **Hilt** para la actividad principal como punto de entrada.
