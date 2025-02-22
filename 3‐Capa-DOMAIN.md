@@ -1,8 +1,6 @@
-## **CREACIÓN DE LA CAPA DOMAIN**
+### Aquí empezamos con la creación de la capa Domain. Para comunicarla con Data utilizaremos interfaces o protocolos.
 
-Aquí empezamos con la creación de la capa Domain. Para comunicarla con Data utilizaremos interfaces o protocolos.
-
-### `1. Crear modelo de datos en DOMAIN`
+## `1. Modelo Datos DOMAIN`
 Creamos el modelo de datos base que nos servirá en la aplicación en la parte de UI.
 ```kotlin
 data class Character(
@@ -34,7 +32,7 @@ data class Wand(
 )
 ```
 
-### `2. Crear interface CharacterRepository en la capa DOMAIN`
+## `2. Interface CharacterRepository`
 Creamos la interface `CharacterRepository` en la capa Domain, ya que desde aquí tiene acceso al modelo de datos que vamos a devolver y que hemos creado en el paso previo.
 ```kotlin
 interface CharacterRepository {
@@ -42,7 +40,7 @@ interface CharacterRepository {
 }
 ```
 
-### `3. Crear implementación CharacterRepositoryImpl en la capa DATA`
+## `3. Implementación CharacterRepositoryImpl`
 Su implementación la creamos en la capa DATA, de esta manera podemos transformar los modelos de Remote y Local que nos lleguen a los modelos de DOMAIN.
 ```kotlin
 class CharacterRepositoryImpl : CharacterRepository {
@@ -53,7 +51,7 @@ class CharacterRepositoryImpl : CharacterRepository {
 }
 ```
 
-### `4. Creamos métodos para el mapeo de datos`
+## `4. Mapeo Datos`
 Con estos métodos podemos transformar los modelos de remoto a domain, o en un futuro los modelos de local
 ```kotlin
 private fun CharacterRemote.toDomainModel(): Character {
