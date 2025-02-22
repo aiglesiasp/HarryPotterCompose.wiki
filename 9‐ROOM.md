@@ -92,6 +92,25 @@ abstract class CharacterDatabase : RoomDatabase() {
 ### 5. Crear `DATABASEMODULE`
 Como ya estamos trabajando con **HILT**, vamos a crear un `DatabaseModule`, que será el encargado de proveernos de ese framework con todo lo que necesitamos.  
 Debemos proveer un **Database** y un **DAO**:
+```kotlin
+@Module
+@InstallIn(SingletonComponent::class)
+class DatabaseModule {
+
+    @Provides
+    @Singleton
+    fun providesDatabase(@ApplicationContext context: Context): CharacterDatabase {
+        return Room.databaseBuilder(
+            context,
+            CharacterDatabase::class.java,
+            "character_database"
+        ).build()
+    }
+
+    @Provides
+    fun providesCharacterDao(database: CharacterDatabase) = database.characterDao()
+}
+```
 
 ### 6. Crear `LOCALDATASOURCE`
 Ahora que ya tenemos la capa de **Framework** de Room creada, podemos seguir con el proceso de capas ya visto.  
