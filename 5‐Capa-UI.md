@@ -5,7 +5,7 @@ En esta capa tenemos varios puntos a tratar:
 - Screen
 - Navegation
 
-### `VIEWMODELS`
+## `1-VIEWMODELS`
 En el viewModel vamos a tener 2 partes:
 
 1- Comunicacion con el UseCase
@@ -38,7 +38,7 @@ class CharacterViewModel: ViewModel() {
 }
 ```
 
-### `SCREENS`
+## `2-SCREENS`
 Desde la Screen contactaremos con la variable de estado del `ViewModel` para manejar la vista y pasarle los datos necesarios.
 ```kotlin
 @Composable
@@ -68,7 +68,7 @@ En el codigo anterior podemos ver que tenemos una variable 'uiState' que escucha
 
 Tambien tenemos un ScreenAppTheme que no deha de ser el Theme de las pantallas que tenemos en un composable aparte.
 
-Y tenemos un CharacterList, qye en ella hemos definido la pantalla en Compose que nos va a pintar el listado de characters.
+Y tenemos un CharacterList, que en ella hemos definido la pantalla en Compose que nos va a pintar el listado de characters.
 
 
 #### `CharacterList`
