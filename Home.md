@@ -1,4 +1,4 @@
-# **Creación de un Proyecto desde Cero en Android Studio con Kotlin y Jetpack Compose**
+## **Creación de un Proyecto desde Cero en Android Studio con Kotlin y Jetpack Compose**
 
 ## `Guía Completa de Desarrollo por Capas`
 
