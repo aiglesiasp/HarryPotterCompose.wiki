@@ -1,4 +1,5 @@
-## **Creación de la API en la capa FRAMEWORK**
+En esta capa tendremos todo la relacionado con las comunicaciones hacia la API, bases de datos, etc...
+Es la encargada de generar las clases necesarias para trabajar con librerías de terceros
 
 ### `1. Agregar las dependencias de Retrofit, OKHTTP y KotlinXSerialization`
 Para iniciar con la configuración de la API en nuestro proyecto, debemos agregar las dependencias de Retrofit, OKHTTP y KotlinXSerialization en el archivo `build.gradle`.
