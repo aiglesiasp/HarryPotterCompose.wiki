@@ -2,7 +2,7 @@
 
 En esta sección agregaremos todas las librerías mencionadas anteriormente:
 
-## RETROFIT
+## `RETROFIT`
 #### LIBS VERSIONS
 ```toml
 [versions]
@@ -19,7 +19,7 @@ implementation(libs.retrofit)
 implementation(libs.retrofit.converter.kotlinx.serialization)
 ```
 
-## KotlinXSerialization
+## `KotlinXSerialization`
 #### LIBS VERSIONS
 ```toml
 [versions]
@@ -44,7 +44,7 @@ alias(libs.plugins.kotlinxSerialization)
 alias(libs.plugins.kotlinxSerialization) apply false
 ```
 
-## OKHTTP
+## `OKHTTP`
 #### LIBS VERSIONS
 ```toml
 [versions]
@@ -59,7 +59,7 @@ okhttp = { module = "com.squareup.okhttp3:okhttp", version.ref = "okhttp" }
 implementation(libs.okhttp)
 ```
 
-## COIL
+## `COIL`
 #### LIBS VERSIONS
 ```toml
 [versions]
@@ -74,7 +74,7 @@ coil-compose = { module = "io.coil-kt:coil-compose", version.ref = "coilCompose"
 implementation(libs.coil.compose)
 ```
 
-## NAVIGATION
+## `NAVIGATION`
 #### LIBS VERSIONS
 ```toml
 [versions]
@@ -89,7 +89,7 @@ androidx-navigation-compose = { module = "androidx.navigation:navigation-compose
 implementation(libs.androidx.navigation.compose)
 ```
 
-## ROOM
+## `ROOM`
 #### LIBS VERSIONS
 ```toml
 [versions]
@@ -117,7 +117,7 @@ alias(libs.plugins.ksp)
 alias(libs.plugins.ksp) apply false
 ```
 
-## HILT
+## `HILT`
 #### LIBS VERSIONS
 ```toml
 [versions]
