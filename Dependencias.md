@@ -13,6 +13,9 @@ retrofit = { module = "com.squareup.retrofit2:retrofit", version.ref = "retrofit
 retrofit-converter-kotlinx-serialization = { group = "com.squareup.retrofit2", name = "converter-kotlinx-serialization", version.ref = "retrofit" }
 ```
 
+***
+
+
 #### BUILD GRADLE APP
 ```kotlin
 implementation(libs.retrofit)
