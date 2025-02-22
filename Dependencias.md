@@ -41,8 +41,9 @@ implementation(libs.kotlinx.serialization.json)
 alias(libs.plugins.kotlinxSerialization)
 ```
 
-#### BUILD GRADLE PROJECT
+
 ```kotlin
+// BUILD GRADLE PROJECT
 alias(libs.plugins.kotlinxSerialization) apply false
 ```
 
@@ -122,8 +123,8 @@ ksp(libs.androidx.room.compiler)
 alias(libs.plugins.ksp)
 ```
 
-#### BUILD GRADLE PROJECT
 ```kotlin
+// BUILD GRADLE PROJECT
 alias(libs.plugins.ksp) apply false
 ```
 
@@ -156,7 +157,7 @@ implementation(libs.androidx.hilt.navigation.compose)
 alias(libs.plugins.hilt)
 ```
 
-#### BUILD GRADLE PROJECT
 ```kotlin
+// BUILD GRADLE PROJECT
 alias(libs.plugins.hilt) apply false
 ```
