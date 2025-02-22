@@ -89,7 +89,7 @@ abstract class CharacterDatabase : RoomDatabase() {
 }
 ```
 
-## `5. Crear DATABASEMODULE`
+## `5. DATABASEMODULE`
 Como ya estamos trabajando con **HILT**, vamos a crear un `DatabaseModule`, que será el encargado de proveernos de ese framework con todo lo que necesitamos.  
 Debemos proveer un **Database** y un **DAO**:
 ```kotlin
@@ -112,7 +112,7 @@ class DatabaseModule {
 }
 ```
 
-### 6. Crear `LOCALDATASOURCE`
+### `6. LOCALDATASOURCE`
 Ahora que ya tenemos la capa de **Framework** de Room creada, podemos seguir con el proceso de capas ya visto.  
 
 - Primero crearemos una **interface** de comunicación en la capa **DATA**.
@@ -144,9 +144,84 @@ class CharacterLocalDataSourceImpl @Inject constructor(
 }
 ```
 
-### 7. Modificar Repositorio
+### `7. Modificar Repositorio`
 - Inyectamos el **LocalDataSource** y modificamos los métodos del **Repositorio** para que consulte primero localmente.
 - En caso de no tener datos en local, se realizará la consulta en **Remoto** y se guardará en **Local**.
+```kotlin
+class CharacterRepositoryImpl @Inject constructor(
+    private val characterRemoteDataSource: CharacterRemoteDataSource,
+    private val characterLocalDataSource: CharacterLocalDataSource
+): CharacterRepository {
+    override suspend fun getCharacters(): List<Character>
+    {
+        val localCharacters = characterLocalDataSource.getCharacters()
+        if (localCharacters.isNotEmpty()) {
+            return localCharacters.map { it.toDomainModel() }
+        } else {
+            val remoteCharacters = characterRemoteDataSource.getCharacters().map { it.toLocalModel() }
+            characterLocalDataSource.insertCharacters(remoteCharacters)
+            return characterLocalDataSource.getCharacters().map { it.toDomainModel() }
+        }
+    }
+}
+```
 
 ### 8. Uso de `Mappers`
 En esta parte necesitamos **Mappers** para poder hacer la transformación entre **Local** y **Remoto** hacia el modelo **Domain**.
+```kotlin
+private fun CharacterRemote.toLocalModel(): CharacterLocal {
+    return CharacterLocal(
+        id = id,
+        name = name,
+        alternateNames = alternateNames ?: emptyList(),
+        species = species ?: "",
+        gender = gender ?: "",
+        house = house ?: "",
+        dateOfBirth = dateOfBirth ?: "",
+        yearOfBirth = yearOfBirth ?: 0,
+        wizard = wizard ?: false,
+        ancestry = "",
+        eyeColour = eyeColour ?: "",
+        hairColour = hairColour ?: "",
+        wand = WandLocal(
+            wood ="",
+            core = "",
+            length = 0.0
+        ),
+        patronus = patronus ?: "",
+        hogwartsStudent = hogwartsStudent ?: false,
+        hogwartsStaff = hogwartsStaff ?: false,
+        actor = actor ?: "",
+        alternateActors = alternateActors ?: emptyList(),
+        alive = alive ?: false,
+        image = image ?: "",
+    )
+}
+```
+
+```kotlin
+private fun CharacterLocal.toDomainModel(): Character {
+    return Character(
+        id = id,
+        name = name,
+        alternateNames = emptyList(),
+        species = species ?: "",
+        gender = gender ?: "",
+        house = house ?: "",
+        dateOfBirth = dateOfBirth ?: "",
+        yearOfBirth = yearOfBirth ?: 0,
+        wizard = wizard ?: false,
+        eyeColour = eyeColour ?: "",
+        hairColour = hairColour ?: "",
+        wand = wand?.toDomainModel() ?: Wand("", "", 0.0),
+        patronus = patronus ?: "",
+        hogwartsStudent = hogwartsStudent ?: false,
+        hogwartsStaff = hogwartsStaff ?: false,
+        actor = actor ?: "",
+        alternateActors = alternateActors ?: emptyList(),
+        alive = alive ?: false,
+        image = image ?: ""
+    )
+}
+```
+
