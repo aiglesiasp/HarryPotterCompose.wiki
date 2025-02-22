@@ -3,20 +3,6 @@
 ## `Guía Completa de Desarrollo por Capas`
 
 Este documento explicará cómo crear un proyecto desde cero en Android Studio utilizando Kotlin y Jetpack Compose. Veremos cómo separar el proyecto por capas y qué librerías utilizar en cada uno de los pasos.
-# **IMPORTANTE!!!**
-
-Para entender bien la aplicación se recomienda seguir las páginas en este orden:
-
-1. **Capa Framework**
-2. **Capa Data**
-3. **Capa Domain**
-4. **Capa UseCase**
-5. **Capa UI**
-6. **Capa DI**
-7. **Navigation**
-8. **Room**
-9. **Flows**
-10. **Testing**
 
 ## `Configuración Inicial`
 
@@ -52,3 +38,18 @@ En la capa de UI tendremos todas las Screens que serán Composables junto a sus 
 
 ### `DI`
 Una vez se hayan creado todas las capas, aplicaremos Dagger Hilt para la inyección de dependencias.
+
+# **`IMPORTANTE`!!!**
+
+Para entender bien la aplicación se recomienda seguir las páginas en este orden:
+
+1. **Capa Framework**
+2. **Capa Data**
+3. **Capa Domain**
+4. **Capa UseCase**
+5. **Capa UI**
+6. **Capa DI**
+7. **Navigation**
+8. **Room**
+9. **Flows**
+10. **Testing**
