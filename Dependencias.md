@@ -3,8 +3,8 @@
 En esta sección agregaremos todas las librerías mencionadas anteriormente:
 
 ## `1-RETROFIT`
-#### LIBS VERSIONS
 ```toml
+#### LIBS VERSIONS
 [versions]
 retrofit = "2.11.0"
 
@@ -12,8 +12,9 @@ retrofit = "2.11.0"
 retrofit = { module = "com.squareup.retrofit2:retrofit", version.ref = "retrofit" }
 retrofit-converter-kotlinx-serialization = { group = "com.squareup.retrofit2", name = "converter-kotlinx-serialization", version.ref = "retrofit" }
 ```
-#### BUILD GRADLE APP
+
 ```kotlin
+#### BUILD GRADLE APP
 implementation(libs.retrofit)
 implementation(libs.retrofit.converter.kotlinx.serialization)
 ```
