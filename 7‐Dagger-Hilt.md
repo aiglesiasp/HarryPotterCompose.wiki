@@ -1,6 +1,6 @@
-## Pasos a seguir para inyectar DaggerHilt
+### Pasos a seguir para inyectar DaggerHilt
 
-### `1. CLASE APP`
+## `1. CLASE APP`
 Es la clase principal y se crea para dar un punto de entrada a Hilt.  
 Para ello, creamos una clase vacía llamada `App` con la anotación `@HiltAndroidApp`, de esta manera:
 ```kotlin
@@ -14,14 +14,14 @@ Y agregamos al **Manifest** el punto de entrada:
         android:name=".App"
 ```
 
-### 2. `MAIN ACTIVITY`
+## 2. `MAIN ACTIVITY`
 Agregamos la anotación de **Hilt** para la actividad principal como punto de entrada.
 ```kotlin
 @AndroidEntryPoint
 class MainActivity : ComponentActivity() {...}
 ```
 
-### 3. `VIEWMODELS`
+## 3. `VIEWMODELS`
 Agregar la anotación de **Hilt** a los `ViewModels` y el `@Inject` para las dependencias.
 ```kotlin
 @HiltViewModel
@@ -30,7 +30,7 @@ class CharacterViewModel @Inject constructor(
 ): ViewModel() {...}
 ```
 
-### 4. `INJECT`
+## 4. `INJECT`
 El `@Inject constructor` lo agregaremos tanto en el `UseCase`, `Repositorio` y `DataSource` para decirle que estamos inyectando por constructor a través de Hilt.
 ```kotlin
 class CharacterRepositoryImpl @Inject constructor(
@@ -38,12 +38,9 @@ class CharacterRepositoryImpl @Inject constructor(
 ): CharacterRepository {...}
 ```
 
-## `CAPA DI`
-Vamos a crear una nueva carpeta llamada DI donde crearemos los modulos necesarios para proveer todas esas dependencias
-
-### `5. CREAMOS NETWORKMODULE`
+## `5. NETWORKMODULE`
 En esta parte se gestionará todo lo relacionado con Retrofit para poder inyectarlo de alguna manera, ya que no tenemos control sobre ello.  
-Para eso creamos un `NetworkModule` que se va a encargar de proveernos de esos métodos de la parte de Retrofit.  
+Para eso creamos un `NetworkModule`, dentro de la carpeta DI, que se va a encargar de proveernos de esos métodos de la parte de Retrofit.  
 Podemos definir dentro las partes que necesitamos de Retrofit, de esta manera podemos eliminar el `ApiClient`.
 ```kotlin
 @Module
@@ -72,7 +69,7 @@ class NetworkModule {
 }
 ```
 
-### `6. CREAMOS REMOTEMODULE`
+## `6. REMOTEMODULE`
 Mismo caso para poder inyectar la parte de `DataSource` donde pasada una implementación nos devuelve la Interface
 ```kotlin
 @Module
@@ -85,7 +82,7 @@ abstract class RemoteModule {
 }
 ```
 
-### `7. CREAMOS REPOSITORYMODULE`
+## `7. REPOSITORYMODULE`
 Lo mismo para la parte de repositorios.
 ```kotlin
 @Module
@@ -98,7 +95,7 @@ abstract class RepositoryModule {
 }
 ```
 
-### `8. SCREENS`
+## `8. SCREENS`
 Por último, en las **Screens**, los `ViewModels` los anotamos de la siguiente manera:
 ```kotlin
 @Composable
