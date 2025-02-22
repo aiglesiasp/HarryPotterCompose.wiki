@@ -16,7 +16,7 @@ class FetchAllCharacterUseCase (
 }
 ```
 
-### 3. Complicaciones
+### `3. Complicaciones`
 Al pasarlo por parámetros se nos genera un problema en la parte de la screen, ya que perdemos totalmente esa separación por capas al tener que instanciar todos los componentes.
 ```kotlin
 class MainActivity : ComponentActivity() {
