@@ -1,9 +1,7 @@
-## **CREACIÓN DE LA CAPA UI**
-
-En esta capa tenemos varios puntos a tratar:
-- ViewModels
-- Screen
-- Navegation
+### En esta capa tenemos varios puntos a tratar:
+1-ViewModels
+2-Screen
+3-Navegation
 
 ## `1-VIEWMODELS`
 En el viewModel vamos a tener 2 partes:
