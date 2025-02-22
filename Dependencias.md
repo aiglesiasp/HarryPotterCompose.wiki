@@ -22,8 +22,8 @@ implementation(libs.retrofit.converter.kotlinx.serialization)
 ***
 
 ## `2-KotlinXSerialization`
-#### LIBS VERSIONS
 ```toml
+## LIBS VERSIONS
 [versions]
 kotlinxSerializationJson = "1.8.0"
 
@@ -34,8 +34,8 @@ kotlinx-serialization-json = { module = "org.jetbrains.kotlinx:kotlinx-serializa
 kotlinxSerialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
 ```
 
-#### BUILD GRADLE APP
 ```kotlin
+// BUILD GRADLE APP
 implementation(libs.kotlinx.serialization.json)
 
 alias(libs.plugins.kotlinxSerialization)
@@ -49,8 +49,8 @@ alias(libs.plugins.kotlinxSerialization) apply false
 ***
 
 ## `3-OKHTTP`
-#### LIBS VERSIONS
 ```toml
+## LIBS VERSIONS
 [versions]
 okhttp = "4.12.0"
 
@@ -58,16 +58,16 @@ okhttp = "4.12.0"
 okhttp = { module = "com.squareup.okhttp3:okhttp", version.ref = "okhttp" }
 ```
 
-#### BUILD GRADLE APP
 ```kotlin
+// BUILD GRADLE APP
 implementation(libs.okhttp)
 ```
 
 ***
 
 ## `4-COIL`
-#### LIBS VERSIONS
 ```toml
+## LIBS VERSIONS
 [versions]
 coilCompose = "2.6.0"
 
@@ -75,16 +75,16 @@ coilCompose = "2.6.0"
 coil-compose = { module = "io.coil-kt:coil-compose", version.ref = "coilCompose" }
 ```
 
-#### BUILD GRADLE APP
 ```kotlin
+// BUILD GRADLE APP
 implementation(libs.coil.compose)
 ```
 
 ***
 
 ## `5-NAVIGATION`
-#### LIBS VERSIONS
 ```toml
+## LIBS VERSIONS
 [versions]
 navigationCompose = "2.8.7"
 
@@ -92,16 +92,16 @@ navigationCompose = "2.8.7"
 androidx-navigation-compose = { module = "androidx.navigation:navigation-compose", version.ref = "navigationCompose" }
 ```
 
-#### BUILD GRADLE APP
 ```kotlin
+// BUILD GRADLE APP
 implementation(libs.androidx.navigation.compose)
 ```
 
 ***
 
 ## `6-ROOM`
-#### LIBS VERSIONS
 ```toml
+## LIBS VERSIONS
 [versions]
 roomKtx = "2.6.1"
 ksp = "2.0.0-1.0.22"
@@ -114,8 +114,8 @@ androidx-room-compiler = { group = "androidx.room", name = "room-compiler", vers
 ksp = { id = "com.google.devtools.ksp", version.ref = "ksp" }
 ```
 
-#### BUILD GRADLE APP
 ```kotlin
+// BUILD GRADLE APP
 implementation(libs.androidx.room.ktx)
 ksp(libs.androidx.room.compiler)
 
@@ -130,8 +130,8 @@ alias(libs.plugins.ksp) apply false
 ***
 
 ## `7-HILT`
-#### LIBS VERSIONS
 ```toml
+## LIBS VERSIONS
 [versions]
 hilt = "2.51.1"
 hiltAndroid = "2.51.1"
@@ -147,8 +147,8 @@ hilt-compiler = { module = "com.google.dagger:hilt-compiler", version.ref = "hil
 hilt = { id = "com.google.dagger.hilt.android", version.ref = "hilt"}
 ```
 
-#### BUILD GRADLE APP
 ```kotlin
+// BUILD GRADLE APP
 implementation(libs.hilt.android)
 ksp(libs.hilt.compiler)
 implementation(libs.androidx.hilt.navigation.compose)
