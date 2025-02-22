@@ -79,7 +79,7 @@ interface CharacterDao {
 }
 ```
 
-### `4. DATABASE`
+## `4. DATABASE`
 Crearemos la base de datos en sí, donde se controlan las versiones y donde se agrega el **Converter** creado anteriormente.
 ```kotlin
 @Database(entities = [CharacterLocal::class], version = 1, exportSchema = false)
@@ -89,7 +89,7 @@ abstract class CharacterDatabase : RoomDatabase() {
 }
 ```
 
-### 5. Crear `DATABASEMODULE`
+## `5. Crear DATABASEMODULE`
 Como ya estamos trabajando con **HILT**, vamos a crear un `DatabaseModule`, que será el encargado de proveernos de ese framework con todo lo que necesitamos.  
 Debemos proveer un **Database** y un **DAO**:
 ```kotlin
@@ -116,7 +116,33 @@ class DatabaseModule {
 Ahora que ya tenemos la capa de **Framework** de Room creada, podemos seguir con el proceso de capas ya visto.  
 
 - Primero crearemos una **interface** de comunicación en la capa **DATA**.
-- En la capa **Framework** realizaremos la implementación para completar la capa.
+```kotlin
+interface CharacterLocalDataSource {
+    suspend fun getCharacters(): List<CharacterLocal>
+    suspend fun insertCharacters(characters: List<CharacterLocal>)
+    suspend fun getCharacterByName(name: String): List<CharacterLocal>
+}
+```
+
+- En la capa **Framework** realizaremos la implementación para completar la capa:
+```kotlin
+class CharacterLocalDataSourceImpl @Inject constructor(
+    private val characterDao: CharacterDao
+): CharacterLocalDataSource {
+
+    override suspend fun getCharacters(): List<CharacterLocal> {
+        return characterDao.getCharacters()
+    }
+
+    override suspend fun insertCharacters(characters: List<CharacterLocal>) {
+        characterDao.insertCharacters(characters)
+    }
+
+    override suspend fun getCharacterByName(name: String): List<CharacterLocal> {
+        return characterDao.getCharacterByName(name)
+    }
+}
+```
 
 ### 7. Modificar Repositorio
 - Inyectamos el **LocalDataSource** y modificamos los métodos del **Repositorio** para que consulte primero localmente.
