@@ -4,7 +4,7 @@ En esta sección agregaremos todas las librerías mencionadas anteriormente:
 
 ## `1-RETROFIT`
 ```toml
-// LIBS VERSIONS
+## LIBS VERSIONS
 [versions]
 retrofit = "2.11.0"
 
