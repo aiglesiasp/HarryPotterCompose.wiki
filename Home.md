@@ -19,7 +19,7 @@ Una vez añadidas las dependencias, sincroniza el proyecto para descargar e inte
 - Domain
 - UseCase
 - UI
-- DI
+- DI (Dependecy Injection)
 
 ### `Framework`
 En esta capa incluiremos toda la parte de llamadas a la API utilizando Retrofit. Para el mapeo de datos, utilizaremos KotlinxSerialization. Además, para el almacenamiento en bases de datos locales, emplearemos Room.
