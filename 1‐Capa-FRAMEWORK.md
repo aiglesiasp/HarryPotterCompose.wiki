@@ -41,7 +41,7 @@ data class Wand(
 ```
 
 ### `3. Crear ApiService`
-Finalmente, creamos una interfaz `ApiService` que definirá los endpoints de la API. Aquí es donde especificamos los diferentes tipos de solicitudes HTTP y sus rutas.
+Creamos una interfaz `ApiService` que definirá los endpoints de la API. Aquí es donde especificamos los diferentes tipos de solicitudes HTTP y sus rutas.
 ```kotlin
 interface CharacterApiService {
     @GET("/api/characters")
@@ -50,7 +50,7 @@ interface CharacterApiService {
 ```
 
 ### `4. Crear ApiClient`
-El siguiente paso es crear una clase `ApiClient` que se encargará de configurar Retrofit. Esta clase incluirá la base URL y los convertidores necesarios.
+Finalmente el útlimo paso es crear una clase `ApiClient` que se encargará de configurar Retrofit. Esta clase incluirá la base URL y los convertidores necesarios.
 ```kotlin
 class ApiClient {
 
