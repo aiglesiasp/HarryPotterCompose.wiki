@@ -62,11 +62,31 @@ class Converters {
 }
 ```
 
-### 3. Crear DAO
+## `3. DAO`
 Crearemos un **DAO** que se encargará de las consultas a la base de datos.
+```kotlin@Dao
+interface CharacterDao {
 
-### 4. Crear `DATABASE`
+    @Query("SELECT * FROM characters")
+    suspend fun getCharacters(): List<CharacterLocal>
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insertCharacters(characters: List<CharacterLocal>)
+
+    @Query("SELECT * FROM characters WHERE name = :name" )
+    suspend fun getCharacterByName(name: String): List<CharacterLocal>
+}
+```
+
+### `4. DATABASE`
 Crearemos la base de datos en sí, donde se controlan las versiones y donde se agrega el **Converter** creado anteriormente.
+```kotlin
+@Database(entities = [CharacterLocal::class], version = 1, exportSchema = false)
+@TypeConverters(Converters::class)
+abstract class CharacterDatabase : RoomDatabase() {
+    abstract fun characterDao(): CharacterDao
+}
+```
 
 ### 5. Crear `DATABASEMODULE`
 Como ya estamos trabajando con **HILT**, vamos a crear un `DatabaseModule`, que será el encargado de proveernos de ese framework con todo lo que necesitamos.  
