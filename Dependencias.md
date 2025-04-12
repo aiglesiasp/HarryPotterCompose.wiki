@@ -155,9 +155,11 @@ ksp(libs.hilt.compiler)
 implementation(libs.androidx.hilt.navigation.compose)
 
 alias(libs.plugins.hilt)
+alias(libs.plugins.ksp)
 ```
 
 ```kotlin
 // BUILD GRADLE PROJECT
 alias(libs.plugins.hilt) apply false
+alias(libs.plugins.ksp) apply false
 ```
