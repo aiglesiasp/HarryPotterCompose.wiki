@@ -135,17 +135,17 @@ alias(libs.plugins.ksp) apply false
 ## LIBS VERSIONS
 [versions]
 hilt = "2.51.1"
-hiltAndroid = "2.51.1"
-hiltCompiler = "2.51.1"
 hiltNavigationCompose = "1.2.0"
+ksp = "2.0.0-1.0.22"
 
 [libraries]
 androidx-hilt-navigation-compose = { module = "androidx.hilt:hilt-navigation-compose", version.ref = "hiltNavigationCompose" }
-hilt-android = { module = "com.google.dagger:hilt-android", version.ref = "hiltAndroid" }
-hilt-compiler = { module = "com.google.dagger:hilt-compiler", version.ref = "hiltCompiler" }
+hilt-android = { module = "com.google.dagger:hilt-android", version.ref = "hilt" }
+hilt-compiler = { module = "com.google.dagger:hilt-compiler", version.ref = "hilt" }
 
 [plugins]
 hilt = { id = "com.google.dagger.hilt.android", version.ref = "hilt"}
+ksp = { id = "com.google.devtools.ksp", version.ref = "ksp" }
 ```
 
 ```kotlin
